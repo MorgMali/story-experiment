@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The House on the End of the Street</title>
+    <style>
+      :root {
+        --ink: #191a18;
+        --muted: #68665f;
+        --paper: #ddd8c9;
+        --rust: #74372f;
+        --blue: #405459;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 50% 18%, rgba(133, 145, 140, 0.26), transparent 32%),
+          radial-gradient(ellipse at 15% 65%, rgba(92, 111, 108, 0.16), transparent 28%),
+          radial-gradient(ellipse at 85% 72%, rgba(92, 111, 108, 0.14), transparent 26%),
+          linear-gradient(145deg, #1e2928 0%, #26312f 48%, #151f1f 100%);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.6;
+        background:
+          linear-gradient(115deg, transparent 20%, rgba(210, 215, 205, 0.09) 48%, transparent 74%),
+          url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .08' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+        filter: blur(5px);
+        z-index: 20;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse at center, transparent 42%, rgba(4, 10, 10, 0.52) 100%);
+        z-index: 21;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: minmax(100px, 1fr) minmax(320px, 760px) minmax(100px, 1fr);
+        align-items: start;
+      }
+
+      .page::before,
+      .page::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        z-index: 3;
+        background: linear-gradient(transparent, rgba(206, 209, 194, 0.25) 18%, rgba(206, 209, 194, 0.08) 82%, transparent);
+        box-shadow: 0 0 18px rgba(194, 203, 191, 0.12);
+      }
+
+      .page::before {
+        left: calc((100% - 760px) / 2);
+      }
+
+      .page::after {
+        right: calc((100% - 760px) / 2);
+      }
+
+      .margin-art {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .margin-art svg {
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        opacity: 0.46;
+        filter: drop-shadow(0 0 12px rgba(177, 189, 180, 0.12));
+      }
+
+      .left-art svg {
+        right: -88px;
+        top: 11%;
+      }
+
+      .right-art svg {
+        left: -92px;
+        bottom: 8%;
+      }
+
+      article {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        min-height: 100vh;
+        padding: 82px clamp(38px, 7vw, 94px) 110px;
+        background:
+          linear-gradient(90deg, rgba(75, 69, 58, 0.06), transparent 5%, transparent 95%, rgba(75, 69, 58, 0.06)),
+          rgba(236, 232, 219, 0.94);
+        border-inline: 1px solid rgba(222, 218, 201, 0.32);
+        box-shadow:
+          0 0 90px rgba(6, 12, 12, 0.58),
+          inset 0 0 55px rgba(91, 82, 66, 0.12);
+      }
+
+      header {
+        text-align: center;
+        margin: 8px 0 58px;
+      }
+
+      .kicker {
+        display: block;
+        margin-bottom: 20px;
+        color: var(--rust);
+        font-family: "Trebuchet MS", sans-serif;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 620px;
+        margin: 0 auto;
+        font-family: Palatino, "Palatino Linotype", Georgia, serif;
+        font-size: clamp(2.55rem, 6vw, 4.8rem);
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+      }
+
+      .ornament {
+        width: 92px;
+        height: 1px;
+        margin: 29px auto 0;
+        background: var(--rust);
+        position: relative;
+      }
+
+      .ornament::after {
+        content: "";
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        left: 50%;
+        top: 50%;
+        border: 1px solid var(--rust);
+        background: #f8f5ec;
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+
+      .story {
+        font-size: clamp(1.08rem, 1.7vw, 1.22rem);
+        line-height: 1.82;
+        letter-spacing: 0.008em;
+      }
+
+      .story p {
+        margin: 0 0 1.12em;
+      }
+
+      .story p:first-of-type::first-letter {
+        float: left;
+        margin: 0.09em 0.11em 0 0;
+        color: var(--rust);
+        font-size: 4.15em;
+        line-height: 0.76;
+      }
+
+      .story p:nth-of-type(6n) {
+        margin-bottom: 1.55em;
+      }
+
+      .story em {
+        color: var(--rust);
+        font-weight: 500;
+      }
+
+      .story .dialogue {
+        margin-left: 1.35em;
+      }
+
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 66px;
+        color: var(--muted);
+        font-family: "Trebuchet MS", sans-serif;
+        font-size: 0.62rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      footer::before,
+      footer::after {
+        content: "";
+        width: 38px;
+        height: 1px;
+        background: #aaa293;
+      }
+
+      .feedback {
+        margin: 72px auto 0;
+        max-width: 540px;
+        padding: 30px 32px 28px;
+        border-top: 1px solid rgba(116, 55, 47, 0.42);
+        border-bottom: 1px solid rgba(116, 55, 47, 0.42);
+        text-align: center;
+      }
+
+      .feedback h2 {
+        margin: 0 0 8px;
+        color: var(--rust);
+        font-family: Palatino, "Palatino Linotype", Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 400;
+      }
+
+      .feedback p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-family: "Trebuchet MS", sans-serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+      }
+
+      .questions {
+        display: grid;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .question {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .question legend {
+        width: 100%;
+        margin-bottom: 8px;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1rem;
+      }
+
+      .yes-no {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .yes-no input {
+        position: absolute;
+        opacity: 0;
+      }
+
+      .yes-no label {
+        min-width: 82px;
+        border: 1px solid #b7b09f;
+        border-radius: 2px;
+        padding: 7px 16px;
+        color: var(--ink);
+        background: rgba(255, 253, 246, 0.72);
+        cursor: pointer;
+        font-family: "Trebuchet MS", sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+      }
+
+      .yes-no label:hover,
+      .yes-no input:checked + label {
+        border-color: var(--rust);
+        color: #f5f1e6;
+        background: var(--rust);
+      }
+
+      .yes-no input:focus-visible + label {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .feedback textarea {
+        width: 100%;
+        min-height: 112px;
+        resize: vertical;
+        border: 1px solid #b7b09f;
+        border-radius: 2px;
+        padding: 12px 14px;
+        color: var(--ink);
+        background: rgba(255, 253, 246, 0.72);
+        font: 0.95rem/1.55 Georgia, "Times New Roman", serif;
+      }
+
+      .feedback textarea:focus {
+        outline: 1px solid var(--rust);
+        border-color: var(--rust);
+      }
+
+      .feedback button {
+        margin-top: 12px;
+        border: 1px solid var(--rust);
+        border-radius: 2px;
+        padding: 9px 18px;
+        color: #f5f1e6;
+        background: var(--rust);
+        cursor: pointer;
+        font-family: "Trebuchet MS", sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .feedback button:hover {
+        background: #633029;
+      }
+
+      .feedback-status {
+        min-height: 18px;
+        margin-top: 12px !important;
+        color: var(--rust) !important;
+        font-style: italic;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          grid-template-columns: 34px minmax(0, 760px) 34px;
+        }
+
+        .margin-art svg {
+          width: 150px;
+          height: 150px;
+        }
+
+        .left-art svg {
+          right: -114px;
+        }
+
+        .right-art svg {
+          left: -112px;
+        }
+
+        article {
+          padding-inline: clamp(26px, 7vw, 60px);
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          display: block;
+        }
+
+        .margin-art {
+          display: none;
+        }
+
+        article {
+          padding: 58px 24px 80px;
+        }
+
+        header {
+          margin-bottom: 42px;
+        }
+
+        .story {
+          line-height: 1.72;
+        }
+
+        .feedback {
+          padding-inline: 18px;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        body::before,
+        .margin-art {
+          display: none;
+        }
+
+        .page {
+          display: block;
+        }
+
+        article {
+          max-width: 680px;
+          margin: auto;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <aside class="margin-art left-art" aria-hidden="true">
+        <svg viewBox="0 0 240 240" fill="none">
+          <path d="M38 220V110C38 70 68 38 108 38H132C172 38 202 70 202 110V220" stroke="#111918" stroke-width="3" />
+          <path d="M51 220V112C51 79 75 53 108 53H132C165 53 189 79 189 112V220" stroke="#111918" stroke-opacity=".72" />
+          <path d="M120 53V220M51 112H189" stroke="#111918" stroke-width="2" />
+          <path d="M120 76C105 76 93 88 93 103C93 116 101 124 101 124C101 140 93 149 82 158C70 168 70 186 80 220H160C170 186 170 168 158 158C147 149 139 140 139 124C139 124 147 116 147 103C147 88 135 76 120 76Z" fill="#101817" fill-opacity=".82" />
+          <path d="M93 103C98 86 108 79 120 79C132 79 142 86 147 103C137 96 128 92 120 92C112 92 103 96 93 103Z" fill="#26312f" />
+          <path d="M103 118C103 127 111 134 120 134C129 134 137 127 137 118M120 134V154M107 154C113 160 127 160 133 154" stroke="#bcc1b5" stroke-opacity=".58" stroke-width="2" />
+          <path d="M69 220L82 158M171 220L158 158" stroke="#111918" stroke-width="5" />
+          <circle cx="45" cy="103" r="3" fill="#111918" />
+          <circle cx="195" cy="103" r="3" fill="#111918" />
+        </svg>
+      </aside>
+
+      <article>
+        <header>
+          <span class="kicker">A short story</span>
+          <h1>The House on the End of the Street</h1>
+          <div class="ornament" aria-hidden="true"></div>
+        </header>
+
+        <div class="story" id="story"></div>
+
+        <section class="feedback" aria-labelledby="feedback-title">
+          <h2 id="feedback-title">Share Your Feedback</h2>
+          <form id="feedback-form">
+            <div class="questions">
+              <fieldset class="question">
+                <legend>Did you like the story?</legend>
+                <div class="yes-no">
+                  <input type="radio" id="story-yes" name="storyLike" value="yes" />
+                  <label for="story-yes">Yes</label>
+                  <input type="radio" id="story-no" name="storyLike" value="no" />
+                  <label for="story-no">No</label>
+                </div>
+              </fieldset>
+              <fieldset class="question">
+                <legend>Did you like the perspective?</legend>
+                <div class="yes-no">
+                  <input type="radio" id="perspective-yes" name="perspectiveLike" value="yes" />
+                  <label for="perspective-yes">Yes</label>
+                  <input type="radio" id="perspective-no" name="perspectiveLike" value="no" />
+                  <label for="perspective-no">No</label>
+                </div>
+              </fieldset>
+            </div>
+            <label for="feedback-text" class="visually-hidden">Your feedback</label>
+            <textarea id="feedback-text" name="feedback" placeholder="Leave more detailed feedback (optional)"></textarea>
+            <button type="submit">Send Feedback</button>
+            <p class="feedback-status" id="feedback-status" role="status"></p>
+          </form>
+        </section>
+
+        <footer>End</footer>
+      </article>
+
+      <aside class="margin-art right-art" aria-hidden="true">
+        <svg viewBox="0 0 240 240" fill="none">
+          <path d="M38 220V110C38 70 68 38 108 38H132C172 38 202 70 202 110V220" stroke="#111918" stroke-width="3" />
+          <path d="M51 220V112C51 79 75 53 108 53H132C165 53 189 79 189 112V220" stroke="#111918" stroke-opacity=".72" />
+          <path d="M120 53V220M51 112H189" stroke="#111918" stroke-width="2" />
+          <path d="M120 76C105 76 93 88 93 103C93 116 101 124 101 124C101 140 93 149 82 158C70 168 70 186 80 220H160C170 186 170 168 158 158C147 149 139 140 139 124C139 124 147 116 147 103C147 88 135 76 120 76Z" fill="#101817" fill-opacity=".82" />
+          <path d="M93 103C98 86 108 79 120 79C132 79 142 86 147 103C137 96 128 92 120 92C112 92 103 96 93 103Z" fill="#26312f" />
+          <path d="M103 118C103 127 111 134 120 134C129 134 137 127 137 118M120 134V154M107 154C113 160 127 160 133 154" stroke="#bcc1b5" stroke-opacity=".58" stroke-width="2" />
+          <path d="M69 220L82 158M171 220L158 158" stroke="#111918" stroke-width="5" />
+          <circle cx="45" cy="103" r="3" fill="#111918" />
+          <circle cx="195" cy="103" r="3" fill="#111918" />
+        </svg>
+      </aside>
+    </main>
+
+    <script>
+      const paragraphs = [
+        "From the street, the house appeared almost kindly.",
+        "It waited at the end of a quiet cul-de-sac, with neat lawns and matching porch lights gathered around it like witnesses. A blue recycling bin stood at the curb. Somewhere down the block, a neighbor’s radio breathed softly through an open garage. The realtor had called the neighborhood <em>a fresh start</em>. ",
+        "My mother, Elaine, preferred <em>a chance to begin again</em>. ",
+        "The words had slipped from my mouth before I could stop them. “You mean another chance for you.”",
+        "Elaine paused on the first step, a box balanced in her arms. “Adalyn, don’t start.”",
+        "I watched her pretend the three empty steps between us were more than they were. She had brought no boxes of her own. She had brought only promises, folded carefully, because promises took up less room than apologies.",
+        "Inside, the house smelled of paint and damp soil. Elaine moved from room to room with her keys pressed into one palm, naming the spaces as though a name might make them belong to her: kitchen, parlor, laundry, your room.",
+        "She had chosen my room at the far end of the hall.",
+        "“At least you’ll have privacy,” she said.",
+        "“Privacy is such a comfort,” I answered.",
+        "Elaine glanced toward the ceiling. “Try appreciating something for once.”",
+        "I had spent years appreciating the smallest signs of her love. Her sudden gifts. Her hurried explanations. The brief, careful way she could enter a room and leave me carrying all of its silence.",
+        "That night, I woke beneath the old ceiling light.",
+        "Footsteps crossed the hall outside my door, stopped, and began again. Slow. Patient. When Elaine’s bedroom door opened behind me, I knew the footsteps were not hers.",
+        "“Adalyn?” Elaine called.",
+        "The question had no panic in it. Only irritation.",
+        "The footsteps stopped outside my room.",
+        "I held my breath. The doorknob turned, gently at first, then with a firmer pressure. It remained turned, though no one entered.",
+        "In the morning, Elaine said she had slept without dreams.",
+        "The rooms, however, had begun to change.",
+        "The first stilling realization came in the kitchen. As Elaine stood at the sink, pale faces surfaced in the plaster wall behind her. They were not painted. They pressed upward from somewhere inside the house, mouths closed, eyes wide. One blinked. Another lifted a hand.",
+        "Elaine continued washing a glass.",
+        "“Do you see them?” I whispered.",
+        "For a moment, her eyes followed mine. She went very still.",
+        "Then every face in the wall opened its mouth.",
+        "The silence lasted only a breath. Then the kitchen filled with screams. Elaine dropped the glass. It shattered with a clean, bright sound while the mouths tore wider, fingers scraping toward the surface. They were trying to crawl out.",
+        "Elaine seized my wrist. “We’re leaving.”",
+        "The front door would not open.",
+        "It opened only onto the hallway, then onto the kitchen, then onto a narrow room that had not existed before. The house reshaped itself around our fear. Beyond each doorway, darkness folded deeper, and the hallway seemed to inhale.",
+        "Elaine tried the door again.",
+        "Nothing.",
+        "The house had found our first obstacle.",
+        "A stairwell appeared at the end of the hall. It descended farther than any basement should. Elaine said we would find another exit below, while I studied the white banister and saw tiny fingernails buried beneath the paint.",
+        "We reached the first landing as the steps began to tilt.",
+        "Elaine lost her footing.",
+        "I caught her, but the bannister tore free and struck the wall. From the plaster came a child’s voice. “You forgot me.”",
+        "Elaine sagged in my grasp.",
+        "“When?” I asked.",
+        "Her silence answered longer than words. She remembered the night I was left outside the school office until closing time. The night the answering machine filled with apologies. The nights she came home and looked straight through me, rehearsing excuses while I swallowed my hunger.",
+        "The stairway eased.",
+        "Elaine looked at me as though recognizing a stranger she had somehow raised.",
+        "“I was not a bad mother,” she said.",
+        "“No,” I replied. “You were absent in a way that let me invent reasons it was my fault.”",
+        "The words slipped between us and the staircase settled into place.",
+        "We had crossed the first obstacle, not by fighting the house, but by naming the wound.",
+        "The parlor waited at the bottom.",
+        "At first, it seemed ordinary: dusty chairs, a framed mirror, curtains stiff with age. Elaine moved toward the mirror and touched the glass. Her reflection remained motionless.",
+        "Mine stepped closer.",
+        "She wore the face I had worn at ten—thin, waiting, silent. Behind her, other versions of me crowded through the dark, each carrying a different childhood evening. One held the telephone. One held a bowl of cold soup. One stood outside a bedroom, hand raised, too frightened to knock.",
+        "Elaine whispered, “Adalyn.”",
+        "The reflection smiled.",
+        "The house dragged us backward.",
+        "Chairs rose around us, turning the parlor into a narrow maze. With every turn, Elaine’s reflection appeared beside hers: younger, happier, untouched. Each image accused her of choosing herself whenever her daughter needed her.",
+        "“It is not as simple as that,” Elaine said.",
+        "“It was never complicated,” I told her.",
+        "The house shuddered.",
+        "Elaine sank to the floor. Her shoulders shook once, as though she had decided not to cry. “I was frightened. Of failing you. Of looking at what I had done and seeing that I had left you alone.”",
+        "“Why didn’t you say it then?”",
+        "“Because I thought saying sorry would make me brave enough to do better, and it never did.”",
+        "The second obstacle cleared.",
+        "Not because Elaine had become forgiven. Because, for the first time, she had stopped using herself as the reason for the harm.",
+        "We found a green door in the parlor.",
+        "Elaine turned the brass handle.",
+        "Beyond it was the street.",
+        "Rain silvered the pavement. Porch lights glowed at the cul-de-sac. The blue recycling bin waited where we had left it, and the open world seemed close enough to taste.",
+        "Elaine stepped across the threshold.",
+        "The third obstacle was mine to face.",
+        "I did not follow.",
+        "Inside the doorway, faces pressed through the walls on both sides. The hallway between us narrowed, its plaster skin moving like a pulse. Elaine stood beneath the porch light, safe for the first time, and reached back.",
+        "“Come on.”",
+        "The final room opened behind me.",
+        "Elaine’s childhood appeared there—her mother leaving, Elaine as a child left on a doorstep; Elaine growing older and making the same choices because no one had taught her another way. The house did not excuse her. It only showed the chain.",
+        "Elaine looked into the room.",
+        "And finally, she understood that neglect could be inherited without being unavoidable.",
+        "“I see it,” she whispered.",
+        "I believed her.",
+        "For one long moment, understanding stood between us, tender and complete.",
+        "Elaine took another step toward the street.",
+        "“I’ll come back for you,” she said.",
+        "The doorway thinned.",
+        "Her hand closed around the knob.",
+        "She looked back once more.",
+        "Then Elaine left.",
+        "Behind Elaine, the door slammed.",
+        "Adalyn’s cry came through the wood, thin and frantic. “Elaine! Please!”",
+        "Elaine stopped on the porch. For one breath, she imagined returning. She pictured herself turning, breaking the lock, holding Adalyn as the house tried to draw them apart.",
+        "Then Adalyn screamed her name again.",
+        "Elaine covered it with a hand and looked away.",
+        "By morning, she had decided the house had taken her daughter because Adalyn could not let go of the past. She told herself Adalyn had always been angry. Difficult. Impossible to protect. She had given everything, Elaine told anyone who asked, and this was the cruel reward.",
+        "Months later, Elaine stood on a new porch with an open box in her arms.",
+        "She told the neighbor that she needed a fresh start."
+      ];
+
+      document.getElementById("story").innerHTML =
+        paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("");
+
+      const feedbackForm = document.getElementById("feedback-form");
+      feedbackForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const storyLike = feedbackForm.elements.storyLike.value;
+        const perspectiveLike = feedbackForm.elements.perspectiveLike.value;
+
+        if (!storyLike) {
+          document.getElementById("feedback-status").textContent =
+            "Please answer whether you liked the story.";
+          return;
+        }
+
+        if (!perspectiveLike) {
+          document.getElementById("feedback-status").textContent =
+            "Please answer whether you liked the perspective.";
+          return;
+        }
+
+        document.getElementById("feedback-status").textContent =
+          "Thank you. Your feedback has been noted.";
+        feedbackForm.reset();
+      });
+    </script>
+  </body>
+</html>
